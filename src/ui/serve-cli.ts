@@ -14,7 +14,16 @@ export async function runServe(argv: string[]): Promise<number> {
       return 0;
     }
   }
-  const srv = await startServer({ fixturePath: fixture, port: port ?? 4173 });
+  let srv;
+  try {
+    srv = await startServer({ fixturePath: fixture, port: port ?? 4173 });
+  } catch (err: any) {
+    if (err?.code === 'EADDRINUSE') {
+      process.stderr.write(`mergememo: port ${port ?? 4173} is already in use — pick another with --port\n`);
+      return 2;
+    }
+    throw err;
+  }
   process.stdout.write(`mergememo: serving memo at ${srv.url} (Ctrl+C to stop)\n`);
   await new Promise<void>(() => {
     process.on('SIGINT', () => process.exit(0));

@@ -26,3 +26,23 @@ describe('ui server', () => {
     expect(nf.status).toBe(404);
   });
 });
+
+describe('serve EADDRINUSE', () => {
+  it('prints friendly message and exits 2 when port is occupied', async () => {
+    const first = await startServer({ port: 0 });
+    const addr = first.server.address();
+    const p = typeof addr === 'object' && addr ? addr.port : 0;
+    const { runServe } = await import('../src/ui/serve-cli.js');
+    const errs: string[] = [];
+    const orig = process.stderr.write.bind(process.stderr);
+    process.stderr.write = ((s: any) => { errs.push(String(s)); return true; }) as any;
+    try {
+      const code = await runServe(['--port', String(p)]);
+      expect(code).toBe(2);
+    } finally {
+      process.stderr.write = orig;
+      await first.close();
+    }
+    expect(errs.join('')).toMatch(/already in use/);
+  });
+});
