@@ -1,0 +1,2 @@
+- 2026-12-01 07:50 Step 1 done: Scaffolded MergeMemo npm project: TypeScript (NodeNext, strict), vitest, src/core vs src/ui split, bin/mergememo.js stub, smoke test passing, typecheck clean.
+- 2026-12-01 07:55 Step 2 done: core types (Diff/Check/CommentThread/Memo/PrFixture) in src/core/types.ts, sample fixture test/fixtures/pr-1.json, type-check test passing; typecheck clean.

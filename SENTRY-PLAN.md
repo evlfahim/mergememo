@@ -25,7 +25,7 @@ VS Code extension wraps the same core library: a 'Generate Memo' command and a w
 
 ## Steps
 - [x] 1. Scaffold npm project with TypeScript, vitest and a src/core vs src/ui split; run npm test to confirm green
-- [ ] 2. Define core types (Diff, Check, CommentThread, Memo) and a sample fixture PR; add type-check test
+- [x] 2. Define core types (Diff, Check, CommentThread, Memo) and a sample fixture PR; add type-check test
 - [ ] 3. Implement diff parser that ingests `git diff` output into structured hunks; test against fixture
 - [ ] 4. Implement check-status parser for CI JSON; test with fixture
 - [ ] 5. Implement comment-thread parser and rollup (unresolved, stale, reviewer asks); test with fixture

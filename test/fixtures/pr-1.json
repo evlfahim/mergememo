@@ -1,0 +1,36 @@
+{
+  "ref": "https://example.com/repo/pull/42",
+  "title": "Add retry logic to API client",
+  "author": "alice",
+  "diff": "diff --git a/src/client.ts b/src/client.ts\nindex 1111111..2222222 100644\n--- a/src/client.ts\n+++ b/src/client.ts\n@@ -10,6 +10,12 @@ export class Client {\n   async fetch(url: string) {\n-    return fetch(url);\n+    return retry(() => fetch(url), { attempts: 3 });\n   }\n }\ndiff --git a/src/client.test.ts b/src/client.test.ts\nindex 3333333..4444444 100644\n--- a/src/client.test.ts\n+++ b/src/client.test.ts\n@@ -1,3 +1,8 @@\n import { Client } from './client';\n+\n+describe('retry', () => {\n+  it('retries on failure', () => {});\n+});\n",
+  "checks": {
+    "checks": [
+      { "name": "build", "status": "success" },
+      { "name": "test", "status": "failure" },
+      { "name": "lint", "status": "pending" }
+    ]
+  },
+  "threads": [
+    {
+      "id": "t1",
+      "path": "src/client.ts",
+      "line": 12,
+      "comments": [
+        { "id": "c1", "author": "bob", "body": "Should we backoff here?", "createdAt": "2026-11-28T10:00:00Z", "path": "src/client.ts", "line": 12 }
+      ],
+      "resolved": false,
+      "lastActivityAt": "2026-11-28T10:00:00Z",
+      "reviewerAsk": true
+    },
+    {
+      "id": "t2",
+      "path": "src/client.test.ts",
+      "comments": [
+        { "id": "c2", "author": "carol", "body": "Nice coverage.", "createdAt": "2026-11-20T09:00:00Z" }
+      ],
+      "resolved": true,
+      "lastActivityAt": "2026-11-20T09:00:00Z",
+      "reviewerAsk": false
+    }
+  ]
+}
