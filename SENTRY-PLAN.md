@@ -35,4 +35,4 @@ VS Code extension wraps the same core library: a 'Generate Memo' command and a w
 - [x] 9. Add HTML/Markdown export command; verify file generation
 - [x] 10. Build minimal local web UI (single page rendering the memo) served by a local server; verify it loads the fixture
 - [x] 11. Add end-to-end test: fixture PR -> CLI -> memo matches snapshot
-- [ ] 12. Write README with how to run locally, how to generate a memo, and how to package the VS Code plugin (thin extension over src/core)
+- [x] 12. Write README with how to run locally, how to generate a memo, and how to package the VS Code plugin (thin extension over src/core)
