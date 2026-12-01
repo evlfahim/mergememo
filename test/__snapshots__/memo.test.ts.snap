@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildMemo > matches snapshot 1`] = `
+{
+  "author": "alice",
+  "checkStatus": {
+    "failed": 1,
+    "passed": 1,
+    "pending": 1,
+    "total": 3,
+  },
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "keyChanges": [
+    "src/client.ts: modified (+1/-1)",
+    "src/client.test.ts: modified (+4/-0)",
+  ],
+  "openQuestions": [
+    "Should we backoff here?",
+  ],
+  "prRef": "https://example.com/repo/pull/42",
+  "riskLevel": "low",
+  "riskScore": 15,
+  "staleThreads": 1,
+  "summary": "2 file(s) changed (+5/-1). Risk low (15/100). Checks: 1 passed, 1 failed, 1 pending. 1 unresolved thread(s), 1 stale.",
+  "title": "Add retry logic to API client",
+  "unresolvedThreads": 1,
+}
+`;
