@@ -67,7 +67,15 @@ export async function run(argv: string[]): Promise<number> {
     // Custom fixture: warn when the requested ref doesn't match the fixture's ref.
     process.stderr.write(`mergememo: note: fixture ref '${fixture.ref}' differs from requested '${args.prRef}'\n`);
   }
-  const memo = buildMemo(fixture, { now: args.now ? new Date(args.now) : undefined });
+  let now: Date | undefined;
+  if (args.now !== undefined) {
+    now = new Date(args.now);
+    if (isNaN(now.getTime())) {
+      process.stderr.write(`mergememo: invalid --now value '${args.now}' — expected an ISO timestamp\n`);
+      return 2;
+    }
+  }
+  const memo = buildMemo(fixture, { now });
   const fmt = (args.export ?? 'markdown').toLowerCase();
   let body: string;
   if (fmt === 'html') body = renderHtml(memo);

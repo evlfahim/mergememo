@@ -49,3 +49,14 @@ describe('ref-mismatch note', () => {
     expect(out).toContain('differs from requested');
   });
 });
+
+describe('--now validation', () => {
+  it('rejects an invalid --now value with a clear message', async () => {
+    const spy = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+    const code = await run(['pr-1', '--now', 'not-a-date']);
+    const out = spy.mock.calls.map(c => String(c[0])).join('');
+    spy.mockRestore();
+    expect(code).toBe(2);
+    expect(out).toContain('invalid --now value');
+  });
+});
