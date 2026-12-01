@@ -1,2 +1,3 @@
 - 2026-12-01 07:50 Step 1 done: Scaffolded MergeMemo npm project: TypeScript (NodeNext, strict), vitest, src/core vs src/ui split, bin/mergememo.js stub, smoke test passing, typecheck clean.
 - 2026-12-01 07:55 Step 2 done: core types (Diff/Check/CommentThread/Memo/PrFixture) in src/core/types.ts, sample fixture test/fixtures/pr-1.json, type-check test passing; typecheck clean.
+- 2026-12-01 07:51 Step 2 done: Added core domain types (Diff/DiffFile/DiffHunk, Check/CheckRun, Comment/CommentThread, Memo, PrFixture) in src/core/types.ts, exported via src/core/index.ts; added sample fixture test/fixtures/pr-1.json (diff, 3 checks, 2 threads); added test/types.test.ts verifying fixture shape and memo constructibility. npm test (4 passing) and typecheck clean.
