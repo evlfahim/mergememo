@@ -24,7 +24,7 @@ TypeScript + Node (core as a library), plain web UI (no heavy framework), vitest
 VS Code extension wraps the same core library: a 'Generate Memo' command and a webview panel rendering the one-page brief; core stays UI-free so the plugin is a thin shell
 
 ## Steps
-- [ ] 1. Scaffold npm project with TypeScript, vitest and a src/core vs src/ui split; run npm test to confirm green
+- [x] 1. Scaffold npm project with TypeScript, vitest and a src/core vs src/ui split; run npm test to confirm green
 - [ ] 2. Define core types (Diff, Check, CommentThread, Memo) and a sample fixture PR; add type-check test
 - [ ] 3. Implement diff parser that ingests `git diff` output into structured hunks; test against fixture
 - [ ] 4. Implement check-status parser for CI JSON; test with fixture

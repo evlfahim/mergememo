@@ -1,0 +1,22 @@
+{
+  "name": "mergememo",
+  "version": "0.1.0",
+  "description": "Local-first PR memo generator: turns diff, checks and comments into a one-page review brief",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "mergememo": "./bin/mergememo.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
