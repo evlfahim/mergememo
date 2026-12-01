@@ -5,3 +5,4 @@ export * from './checks.js';
 export * from './comments.js';
 export * from './risk.js';
 export * from './memo.js';
+export * from './markdown.js';
