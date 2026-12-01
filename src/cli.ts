@@ -5,6 +5,7 @@ import { renderMarkdown } from './core/markdown.js';
 import { renderHtml } from './core/html.js';
 import { writeFile } from 'node:fs/promises';
 import type { PrFixture } from './core/types.js';
+import { runServe } from './ui/serve-cli.js';
 
 const USAGE = `Usage: mergememo <pr-ref> [--fixture <path>] [--now <iso>] [--export <html|markdown>] [--out <path>]
 
@@ -48,6 +49,7 @@ export function parseArgs(argv: string[]): CliArgs {
 }
 
 export async function run(argv: string[]): Promise<number> {
+  if (argv[0] === 'serve') return runServe(argv.slice(1));
   const args = parseArgs(argv);
   if (args.help || !args.prRef) {
     process.stdout.write(USAGE);

@@ -33,6 +33,6 @@ VS Code extension wraps the same core library: a 'Generate Memo' command and a w
 - [x] 7. Implement memo builder that composes summary, risk, key changes, open questions and check status; test snapshot
 - [x] 8. Add CLI entry (`mergememo <pr-ref>`) that prints the memo as Markdown; verify output on fixture
 - [x] 9. Add HTML/Markdown export command; verify file generation
-- [ ] 10. Build minimal local web UI (single page rendering the memo) served by a local server; verify it loads the fixture
+- [x] 10. Build minimal local web UI (single page rendering the memo) served by a local server; verify it loads the fixture
 - [ ] 11. Add end-to-end test: fixture PR -> CLI -> memo matches snapshot
 - [ ] 12. Write README with how to run locally, how to generate a memo, and how to package the VS Code plugin (thin extension over src/core)
