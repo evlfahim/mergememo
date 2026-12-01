@@ -1,8 +1,23 @@
 # MergeMemo
 
-A local-first CLI/web tool that turns a PR's diff, CI checks and comments into a one-page review brief that explains risk, not just lists changes.
+**A local-first CLI/web tool that turns a PR's diff, CI checks and comments into a one-page review brief that explains risk, not just lists changes.**
+
+![Desktop screenshot](docs/screenshots/desktop.png)
+
+![Mobile screenshot](docs/screenshots/mobile.png)
 
 No network, no API keys, no third-party code sharing — everything runs offline against a local fixture/repo.
+
+## Why MergeMemo?
+
+| | GitHub/GitLab PR pages | AI PR summarizers | Generic diff viewers | **MergeMemo** |
+|---|---|---|---|---|
+| Shows raw diff & check status | ✅ | ✅ | ✅ | ✅ |
+| Synthesizes a review narrative | ❌ | ✅ | ❌ | ✅ |
+| Risk scoring (size, file mix, test coverage, failing checks) | ❌ | partial | ❌ | ✅ |
+| Comment-thread rollup (unresolved, stale, reviewer asks) | ❌ | ❌ | ❌ | ✅ |
+| Fully local / no code leaves your machine | ❌ | ❌ | ✅ | ✅ |
+| No required paid services | ✅ | ❌ | ✅ | ✅ |
 
 ## Features
 
@@ -76,7 +91,7 @@ node bin/mergememo.js serve --port 4173
 - `src/cli.ts` — CLI entry (`mergememo <pr-ref>` / `mergememo serve`)
 - `test/` — vitest suites and fixtures
 
-## Packaging the VS Code plugin
+## Becoming a VS Code plugin
 
 The core stays UI-free so the extension is a thin shell over `src/core`:
 
