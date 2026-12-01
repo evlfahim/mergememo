@@ -31,3 +31,21 @@ describe('CLI export', () => {
     expect(code).toBe(2);
   });
 });
+
+import { vi } from 'vitest';
+describe('ref-mismatch note', () => {
+  it('is silent for the default fixture', async () => {
+    const spy = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+    await run(['pr-1']);
+    const out = spy.mock.calls.map(c => String(c[0])).join('');
+    spy.mockRestore();
+    expect(out).not.toContain('differs from requested');
+  });
+  it('is printed when a custom --fixture ref differs', async () => {
+    const spy = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+    await run(['pr-1', '--fixture', 'test/fixtures/pr-1.json']);
+    const out = spy.mock.calls.map(c => String(c[0])).join('');
+    spy.mockRestore();
+    expect(out).toContain('differs from requested');
+  });
+});

@@ -63,8 +63,8 @@ export async function run(argv: string[]): Promise<number> {
     process.stderr.write(`mergememo: cannot read fixture at ${fixturePath}: ${(err as Error).message}\n`);
     return 2;
   }
-  if (fixture.ref !== args.prRef && !args.fixture) {
-    // Allow ref to be a substring/label match; warn but continue.
+  if (args.fixture && fixture.ref !== args.prRef) {
+    // Custom fixture: warn when the requested ref doesn't match the fixture's ref.
     process.stderr.write(`mergememo: note: fixture ref '${fixture.ref}' differs from requested '${args.prRef}'\n`);
   }
   const memo = buildMemo(fixture, { now: args.now ? new Date(args.now) : undefined });
