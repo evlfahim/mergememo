@@ -38,5 +38,5 @@ VS Code extension wraps the same core library: a 'Generate Memo' command and a w
 - [x] 12. Write README with how to run locally, how to generate a memo, and how to package the VS Code plugin (thin extension over src/core)
 - [x] 13. Catch EADDRINUSE in serve and print a friendly message before/instead of the premature 'serving' line
 - [x] 14. Only print the fixture ref-mismatch note when the ref actually differs from the fixture's ref, or drop it for the default fixture
-- [ ] 15. Validate --port as an integer 1-65535 and exit 2 with a clear 'invalid port' message
+- [x] 15. Validate --port as an integer 1-65535 and exit 2 with a clear 'invalid port' message
 - [ ] 16. Name the offending flag in the --now date error (e.g. 'invalid --now value')

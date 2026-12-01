@@ -46,3 +46,17 @@ describe('serve EADDRINUSE', () => {
     expect(errs.join('')).toMatch(/already in use/);
   });
 });
+
+describe('serve --port validation', () => {
+  it.each(['abc', '0', '65536', '1.5', ''])('rejects invalid port %j', async (bad) => {
+    const { runServe } = await import('../src/ui/serve-cli.js');
+    const errs: string[] = [];
+    const orig = process.stderr.write.bind(process.stderr);
+    process.stderr.write = ((s: any) => { errs.push(String(s)); return true; }) as any;
+    try {
+      const code = await runServe(['--port', bad]);
+      expect(code).toBe(2);
+    } finally { process.stderr.write = orig; }
+    expect(errs.join('')).toMatch(/invalid port/);
+  });
+});

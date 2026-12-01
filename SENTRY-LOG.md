@@ -19,3 +19,5 @@
 - 2026-12-01 08:20 Step 13 done: serve-cli catches EADDRINUSE from startServer, prints friendly `port N is already in use — pick another with --port` to stderr and returns 2 before the 'serving' line; added test/ui.test.ts case. npm test 37/37 green.
 - 2026-12-01 08:12 Step 13 done: Step 13 done: serve-cli now catches EADDRINUSE from startServer, prints a friendly stderr message ("port N is already in use — pick another with --port") and exits 2 before the premature 'serving' line. Added a vitest case in test/ui.test.ts; npm test 37/37 green.
 - 2026-12-01 04:14 Step 14 done: ref-mismatch note now only printed when a custom --fixture is used and its ref differs from the requested ref; default fixture is silent. Added 2 vitest cases; npm test 39/39 green.
+- 2026-12-01 08:14 Step 14 done: Step 14 done: ref-mismatch note now only printed for custom --fixture runs whose ref differs from the requested ref; default fixture is silent. Added 2 vitest cases; npm test 39/39 green.
+- 2026-12-01 04:15 Step 15 done: serve --port validated as integer 1-65535; invalid values exit 2 with 'invalid port' message. Added 5 vitest cases; npm test 44/44 green.
