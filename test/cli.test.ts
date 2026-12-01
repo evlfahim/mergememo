@@ -14,3 +14,20 @@ describe('CLI arg parsing', () => {
     expect(parseArgs(['--help']).help).toBe(true);
   });
 });
+
+import { run } from '../src/cli.js';
+import { readFileSync, rmSync } from 'node:fs';
+
+describe('CLI export', () => {
+  it('writes an HTML export to --out', async () => {
+    const out = '/tmp/mergememo-test-export.html';
+    const code = await run(['ref', '--fixture', 'test/fixtures/pr-1.json', '--export', 'html', '--out', out, '--now', '2026-12-01T00:00:00Z']);
+    expect(code).toBe(0);
+    expect(readFileSync(out, 'utf8')).toContain('<!doctype html>');
+    rmSync(out);
+  });
+  it('rejects unknown export format', async () => {
+    const code = await run(['ref', '--fixture', 'test/fixtures/pr-1.json', '--export', 'pdf']);
+    expect(code).toBe(2);
+  });
+});
